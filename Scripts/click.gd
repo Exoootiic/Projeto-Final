@@ -1,0 +1,21 @@
+extends Control
+
+func _ready() -> void:
+	update_money_display()
+
+func _on_texture_button_pressed() -> void:
+	GameManager.money += 1
+	update_money_display()
+
+func _on_passive_income_timer_timeout() -> void:
+	GameManager.money += GameManager.passive_income
+	update_money_display()
+
+func update_money_display() -> void:
+	$Label.text = str(GameManager.money)
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Upgrades.tscn")
+
+func _on_shop_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Buildings.tscn")

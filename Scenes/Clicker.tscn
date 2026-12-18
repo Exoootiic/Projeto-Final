@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://enoquwyqagd3"]
 
-[ext_resource type="Script" uid="uid://cqdyodis8mtya" path="res://click.gd" id="1_lree6"]
-[ext_resource type="Texture2D" uid="uid://dyik304f1kycl" path="res://icon.svg" id="2_rdg0s"]
+[ext_resource type="Script" uid="uid://cqdyodis8mtya" path="res://Scripts/click.gd" id="1_fkr84"]
+[ext_resource type="Texture2D" uid="uid://dyik304f1kycl" path="res://icon.svg" id="2_urc2c"]
 
 [node name="Control" type="Control" unique_id=928013843]
 layout_mode = 3
@@ -10,7 +10,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_lree6")
+script = ExtResource("1_fkr84")
 
 [node name="TextureButton" type="TextureButton" parent="." unique_id=790533923]
 layout_mode = 1
@@ -25,7 +25,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("2_rdg0s")
+texture_normal = ExtResource("2_urc2c")
 
 [node name="Label" type="Label" parent="." unique_id=1203425894]
 layout_mode = 1
@@ -42,5 +42,23 @@ horizontal_alignment = 1
 [node name="PassiveIncomeTimer" type="Timer" parent="." unique_id=1286241869]
 autostart = true
 
+[node name="Upgrades" type="Button" parent="." unique_id=2098045810]
+layout_mode = 0
+offset_left = 315.0
+offset_top = 311.0
+offset_right = 407.0
+offset_bottom = 342.0
+text = "UPGRADES"
+
+[node name="Shop" type="Button" parent="." unique_id=1397654444]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 306.0
+offset_right = 804.0
+offset_bottom = 337.0
+text = "SHOP"
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]
+[connection signal="pressed" from="Upgrades" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Shop" to="." method="_on_shop_pressed"]

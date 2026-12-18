@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bjdkwimui8prw"]
+
+[ext_resource type="Script" uid="uid://dkiq0ss6q2jgs" path="res://Scripts/main_menu.gd" id="1_tt5f1"]
+
+[node name="MainMenu" type="Control" unique_id=461514305]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tt5f1")
+
+[node name="Jogar" type="Button" parent="." unique_id=1234732246]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 215.0
+offset_right = 597.0
+offset_bottom = 246.0
+text = "JOGAR"
+
+[node name="Button2" type="Button" parent="." unique_id=1257867261]
+layout_mode = 0
+offset_left = 547.0
+offset_top = 282.0
+offset_right = 590.0
+offset_bottom = 313.0
+text = "SAIR"
+
+[connection signal="pressed" from="Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_sair_pressed"]
