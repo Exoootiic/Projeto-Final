@@ -11,12 +11,28 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mvbk7")
 
-[node name="Button" type="Button" parent="." unique_id=1414150927]
+[node name="BackButton" type="Button" parent="." unique_id=1414150927]
 layout_mode = 0
-offset_left = 537.0
-offset_top = 268.0
-offset_right = 607.0
-offset_bottom = 299.0
+offset_left = 553.0
+offset_top = 473.0
+offset_right = 623.0
+offset_bottom = 504.0
 text = "VOLTAR"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[node name="BuildingButton" type="Button" parent="." unique_id=691424135]
+layout_mode = 0
+offset_left = 501.0
+offset_top = 247.0
+offset_right = 671.0
+offset_bottom = 278.0
+text = "Comprar Fábrica (50)"
+
+[node name="StatusLabel" type="Label" parent="." unique_id=513645742]
+layout_mode = 0
+offset_left = 685.0
+offset_top = 253.0
+offset_right = 725.0
+offset_bottom = 276.0
+
+[connection signal="pressed" from="BackButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="BuildingButton" to="." method="_on_building_button_pressed"]

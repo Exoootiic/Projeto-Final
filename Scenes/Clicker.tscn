@@ -58,6 +58,22 @@ offset_right = 804.0
 offset_bottom = 337.0
 text = "SHOP"
 
+[node name="BuildingPlaceholder" type="Panel" parent="." unique_id=1614713807]
+visible = false
+layout_mode = 0
+offset_left = 486.0
+offset_top = 104.0
+offset_right = 671.0
+offset_bottom = 210.0
+
+[node name="FactoryLabel" type="Label" parent="BuildingPlaceholder" unique_id=1635778035]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 43.0
+offset_right = 139.0
+offset_bottom = 66.0
+text = "🏭 FÁBRICA"
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]
 [connection signal="pressed" from="Upgrades" to="." method="_on_button_pressed"]

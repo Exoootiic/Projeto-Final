@@ -2,6 +2,7 @@ extends Control
 
 func _ready() -> void:
 	update_money_display()
+	update_buildings_display()
 
 func _on_texture_button_pressed() -> void:
 	GameManager.money += 1
@@ -13,6 +14,13 @@ func _on_passive_income_timer_timeout() -> void:
 
 func update_money_display() -> void:
 	$Label.text = str(GameManager.money)
+
+func update_buildings_display() -> void:
+	# Verificar se a fábrica foi comprada
+	if GameManager.factory_owned:
+		$BuildingPlaceholder.visible = true
+	else:
+		$BuildingPlaceholder.visible = false
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Upgrades.tscn")
