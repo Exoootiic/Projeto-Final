@@ -8,49 +8,63 @@ func update_upgrades_display() -> void:
 
 	# Verificar se a fábrica foi comprada
 	if GameManager.factory_owned:
-
 		$FactoryUpgradePanel.visible = true
-
 		$FactoryUpgradePanel/FactoryName.text = "Fábrica"
-
 		$FactoryUpgradePanel/FactoryLevel.text = "Nível: " + str(GameManager.factory_level)
-
 		$FactoryUpgradePanel/FactoryIncome.text = "Rendimento: +" + str(GameManager.factory_income) + "€/s"
-
 		$FactoryUpgradePanel/UpgradeButton.text = "Melhorar (" + str(GameManager.factory_upgrade_cost) + "€)"
 
 	else:
-
 		$FactoryUpgradePanel.visible = false
 
+	# Verificar se o Restaurante foi comprado
+	if GameManager.restaurant_owned:
+		$RestaurantUpgradePanel.visible = true
+		$RestaurantUpgradePanel/RestaurantName.text = "Restaurante"
+		$RestaurantUpgradePanel/RestaurantLevel.text = "Nível: " + str(GameManager.restaurant_level)
+		$RestaurantUpgradePanel/RestaurantIncome.text = "Rendimento: +" + str(GameManager.restaurant_income) + "€/s"
+		$RestaurantUpgradePanel/RestaurantUpgradeButton.text = "Melhorar (" + str(GameManager.restaurant_upgrade_cost) + "€)"
+
+	else:
+		$RestaurantUpgradePanel.visible = false
 
 func _on_upgrade_button_pressed() -> void:
-
 	# Verificar se o jogador tem dinheiro suficiente
 	if GameManager.money >= GameManager.factory_upgrade_cost:
-
 		# Retirar o dinheiro
 		GameManager.money -= GameManager.factory_upgrade_cost
-
 		# Aumentar o nível da fábrica
 		GameManager.factory_level += 1
-
 		# Aumentar o rendimento passivo
 		GameManager.passive_income += GameManager.factory_upgrade_income
-
 		# Aumentar o rendimento próprio da fábrica
 		GameManager.factory_income += GameManager.factory_upgrade_income
-
 		# Aumentar o preço da próxima melhoria
 		GameManager.factory_upgrade_cost *= 2
-
 		$FactoryUpgradePanel/StatusLabel.text = "Melhoria comprada!"
+		update_upgrades_display()
+		
+	else:
+		$FactoryUpgradePanel/StatusLabel.text = "Dinheiro insuficiente!"
 
+func _on_restaurant_upgrade_button_pressed() -> void:
+	# Verificar dinheiro suficiente
+	if GameManager.money >= GameManager.restaurant_upgrade_cost:
+		# Retirar dinheiro
+		GameManager.money -= GameManager.restaurant_upgrade_cost
+		# Aumentar nível
+		GameManager.restaurant_level += 1
+		# Aumentar rendimento passivo
+		GameManager.passive_income += GameManager.restaurant_upgrade_income
+		# Atualizar rendimento do Restaurante
+		GameManager.restaurant_income += GameManager.restaurant_upgrade_income
+		# Aumentar preço da próxima melhoria
+		GameManager.restaurant_upgrade_cost *= 2
+		$RestaurantUpgradePanel/RestaurantStatusLabel.text = "Melhoria comprada!"
 		update_upgrades_display()
 
 	else:
-
-		$FactoryUpgradePanel/StatusLabel.text = "Dinheiro insuficiente!"
+		$RestaurantUpgradePanel/RestaurantStatusLabel.text = "Dinheiro insuficiente!"
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Clicker.tscn")

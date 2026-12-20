@@ -21,6 +21,12 @@ func update_buildings_display() -> void:
 		$BuildingPlaceholder.visible = true
 	else:
 		$BuildingPlaceholder.visible = false
+	
+		# Verificar Restaurante
+	if GameManager.restaurant_owned:
+		$RestaurantPlaceholder.visible = true
+	else:
+		$RestaurantPlaceholder.visible = false
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Upgrades.tscn")

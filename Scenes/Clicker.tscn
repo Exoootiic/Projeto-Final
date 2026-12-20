@@ -61,10 +61,10 @@ text = "SHOP"
 [node name="BuildingPlaceholder" type="Panel" parent="." unique_id=1614713807]
 visible = false
 layout_mode = 0
-offset_left = 486.0
-offset_top = 104.0
-offset_right = 671.0
-offset_bottom = 210.0
+offset_left = 211.0
+offset_top = 105.0
+offset_right = 396.0
+offset_bottom = 211.0
 
 [node name="FactoryLabel" type="Label" parent="BuildingPlaceholder" unique_id=1635778035]
 layout_mode = 0
@@ -73,6 +73,22 @@ offset_top = 43.0
 offset_right = 139.0
 offset_bottom = 66.0
 text = "🏭 FÁBRICA"
+
+[node name="RestaurantPlaceholder" type="Panel" parent="." unique_id=217293359]
+visible = false
+layout_mode = 0
+offset_left = 406.0
+offset_top = 106.0
+offset_right = 566.0
+offset_bottom = 211.0
+
+[node name="RestaurantLabel" type="Label" parent="RestaurantPlaceholder" unique_id=270100433]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 41.0
+offset_right = 146.0
+offset_bottom = 64.0
+text = "Restaurante"
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]

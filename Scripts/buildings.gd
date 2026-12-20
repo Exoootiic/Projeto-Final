@@ -25,16 +25,48 @@ func _on_building_button_pressed() -> void:
 	else:
 		$StatusLabel.text = "Não tens dinheiro suficiente!"
 
+func _on_restaurant_button_pressed() -> void:
+
+	# Verificar se já foi comprado
+	if GameManager.restaurant_owned:
+		$StatusLabel.text = "Já compraste o Restaurante!"
+		return
+
+	# Verificar dinheiro disponível
+	if GameManager.money >= GameManager.restaurant_cost:
+
+		# Retirar dinheiro
+		GameManager.money -= GameManager.restaurant_cost
+
+		# Aumentar rendimento passivo
+		GameManager.passive_income += GameManager.restaurant_income
+
+		# Registar compra
+		GameManager.restaurant_owned = true
+
+		$StatusLabel.text = "Restaurante comprado com sucesso!"
+
+		update_shop()
+
+	else:
+		$StatusLabel.text = "Não tens dinheiro suficiente!"
 
 func update_shop() -> void:
 
 	if GameManager.factory_owned:
-		$BuildingButton.text = "Fábrica - Comprada"
-		$BuildingButton.disabled = true
+		$FactoryButton.text = "Fábrica - Comprada"
+		$FactoryButton.disabled = true
 
 	else:
-		$BuildingButton.text = "Comprar Fábrica (50€)"
-		$BuildingButton.disabled = false
+		$FactoryButton.text = "Comprar Fábrica (50€)"
+		$FactoryButton.disabled = false
+		
+	if GameManager.restaurant_owned:
+		$RestaurantButton.text = "Restaurante - Comprado"
+		$RestaurantButton.disabled = true
+	else:
+		$RestaurantButton.text = "Comprar Restaurante (150€)"
+		$RestaurantButton.disabled = false
 
 
 func _on_back_button_pressed() -> void:
