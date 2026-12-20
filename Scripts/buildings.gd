@@ -11,17 +11,12 @@ func _on_building_button_pressed() -> void:
 		return
 
 	if GameManager.money >= GameManager.factory_cost:
-
 		GameManager.money -= GameManager.factory_cost
-
 		GameManager.passive_income += GameManager.factory_income
-
 		GameManager.factory_owned = true
-
 		$StatusLabel.text = "Fábrica comprada com sucesso!"
-
 		update_shop()
-
+		
 	else:
 		$StatusLabel.text = "Não tens dinheiro suficiente!"
 
@@ -34,18 +29,34 @@ func _on_restaurant_button_pressed() -> void:
 
 	# Verificar dinheiro disponível
 	if GameManager.money >= GameManager.restaurant_cost:
-
 		# Retirar dinheiro
 		GameManager.money -= GameManager.restaurant_cost
-
 		# Aumentar rendimento passivo
 		GameManager.passive_income += GameManager.restaurant_income
-
 		# Registar compra
 		GameManager.restaurant_owned = true
-
 		$StatusLabel.text = "Restaurante comprado com sucesso!"
+		update_shop()
 
+	else:
+		$StatusLabel.text = "Não tens dinheiro suficiente!"
+
+func _on_school_button_pressed() -> void:
+
+	# Verificar se já foi comprada
+	if GameManager.school_owned:
+		$StatusLabel.text = "Já compraste a Escola!"
+		return
+
+	# Verificar dinheiro disponível
+	if GameManager.money >= GameManager.school_cost:
+		# Retirar dinheiro
+		GameManager.money -= GameManager.school_cost
+		# Aumentar rendimento passivo
+		GameManager.passive_income += GameManager.school_income
+		# Registar compra
+		GameManager.school_owned = true
+		$StatusLabel.text = "Escola comprada com sucesso!"
 		update_shop()
 
 	else:
@@ -68,6 +79,12 @@ func update_shop() -> void:
 		$RestaurantButton.text = "Comprar Restaurante (150€)"
 		$RestaurantButton.disabled = false
 
+	if GameManager.school_owned:
+		$SchoolButton.text = "Escola - Comprada"
+		$SchoolButton.disabled = true
+	else:
+		$SchoolButton.text = "Comprar Escola (500€)"
+		$SchoolButton.disabled = false
 
 func _on_back_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Main.tscn")

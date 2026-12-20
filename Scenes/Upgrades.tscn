@@ -78,8 +78,9 @@ offset_bottom = 160.0
 layout_mode = 0
 offset_left = 14.0
 offset_top = 13.0
-offset_right = 130.0
+offset_right = 115.0
 offset_bottom = 36.0
+text = "Restaurante"
 
 [node name="RestaurantLevel" type="Label" parent="RestaurantUpgradePanel" unique_id=752958923]
 layout_mode = 0
@@ -87,13 +88,15 @@ offset_left = 110.0
 offset_top = 55.0
 offset_right = 150.0
 offset_bottom = 78.0
+text = "Nível: 0"
 
 [node name="RestaurantIncome" type="Label" parent="RestaurantUpgradePanel" unique_id=334728200]
 layout_mode = 0
-offset_left = 156.0
+offset_left = 144.0
 offset_top = 13.0
-offset_right = 210.0
+offset_right = 198.0
 offset_bottom = 36.0
+text = "+5/s"
 
 [node name="RestaurantStatusLabel" type="Label" parent="RestaurantUpgradePanel" unique_id=2099850399]
 layout_mode = 0
@@ -110,6 +113,54 @@ offset_right = 96.0
 offset_bottom = 124.0
 text = "Upgrade"
 
+[node name="SchoolUpgradePanel" type="Panel" parent="." unique_id=51650540]
+visible = false
+layout_mode = 0
+offset_left = 636.0
+offset_top = 28.0
+offset_right = 902.0
+offset_bottom = 160.0
+
+[node name="SchoolName" type="Label" parent="SchoolUpgradePanel" unique_id=774554174]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 10.0
+offset_right = 73.0
+offset_bottom = 33.0
+text = "Escola"
+
+[node name="SchoolLevel" type="Label" parent="SchoolUpgradePanel" unique_id=697318608]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 57.0
+offset_right = 158.0
+offset_bottom = 80.0
+text = "Nível: 0"
+
+[node name="SchoolIncome" type="Label" parent="SchoolUpgradePanel" unique_id=1278931155]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 10.0
+offset_right = 140.0
+offset_bottom = 33.0
+text = "+12/s"
+
+[node name="SchoolStatusLabel" type="Label" parent="SchoolUpgradePanel" unique_id=740439261]
+layout_mode = 0
+offset_left = 98.0
+offset_top = 98.0
+offset_right = 258.0
+offset_bottom = 121.0
+
+[node name="SchoolUpgradeButton" type="Button" parent="SchoolUpgradePanel" unique_id=1108614702]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 93.0
+offset_right = 92.0
+offset_bottom = 124.0
+text = "Upgrade"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="FactoryUpgradePanel/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="RestaurantUpgradePanel/RestaurantUpgradeButton" to="." method="_on_restaurant_upgrade_button_pressed"]
+[connection signal="pressed" from="SchoolUpgradePanel/SchoolUpgradeButton" to="." method="_on_school_upgrade_button_pressed"]

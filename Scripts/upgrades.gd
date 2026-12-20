@@ -27,6 +27,17 @@ func update_upgrades_display() -> void:
 
 	else:
 		$RestaurantUpgradePanel.visible = false
+		
+	# Verificar se a Escola foi comprada
+	if GameManager.school_owned:
+		$SchoolUpgradePanel.visible = true
+		$SchoolUpgradePanel/SchoolName.text = "Escola"
+		$SchoolUpgradePanel/SchoolLevel.text = "Nível: " + str(GameManager.school_level)
+		$SchoolUpgradePanel/SchoolIncome.text = "Rendimento: +" + str(GameManager.school_income) + "€/s"
+		$SchoolUpgradePanel/SchoolUpgradeButton.text = "Melhorar (" + str(GameManager.school_upgrade_cost) + "€)"
+
+	else:
+		$SchoolUpgradePanel.visible = false
 
 func _on_upgrade_button_pressed() -> void:
 	# Verificar se o jogador tem dinheiro suficiente
@@ -65,6 +76,25 @@ func _on_restaurant_upgrade_button_pressed() -> void:
 
 	else:
 		$RestaurantUpgradePanel/RestaurantStatusLabel.text = "Dinheiro insuficiente!"
+		
+func _on_school_upgrade_button_pressed() -> void:
+	# Verificar dinheiro suficiente
+	if GameManager.money >= GameManager.school_upgrade_cost:
+		# Retirar dinheiro
+		GameManager.money -= GameManager.school_upgrade_cost
+		# Aumentar nível
+		GameManager.school_level += 1
+		# Aumentar rendimento passivo
+		GameManager.passive_income += GameManager.school_upgrade_income
+		# Atualizar rendimento da Escola
+		GameManager.school_income += GameManager.school_upgrade_income
+		# Aumentar preço da próxima melhoria
+		GameManager.school_upgrade_cost *= 2
+		$SchoolUpgradePanel/SchoolStatusLabel.text = "Melhoria comprada!"
+		update_upgrades_display()
+
+	else:
+		$SchoolUpgradePanel/SchoolStatusLabel.text = "Dinheiro insuficiente!"
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Clicker.tscn")

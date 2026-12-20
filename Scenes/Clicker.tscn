@@ -8,6 +8,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 12.0
+offset_right = 12.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fkr84")
@@ -62,7 +64,7 @@ text = "SHOP"
 visible = false
 layout_mode = 0
 offset_left = 211.0
-offset_top = 105.0
+offset_top = 106.0
 offset_right = 396.0
 offset_bottom = 211.0
 
@@ -84,11 +86,27 @@ offset_bottom = 211.0
 
 [node name="RestaurantLabel" type="Label" parent="RestaurantPlaceholder" unique_id=270100433]
 layout_mode = 0
-offset_left = 15.0
-offset_top = 41.0
-offset_right = 146.0
-offset_bottom = 64.0
-text = "Restaurante"
+offset_left = 25.0
+offset_top = 45.0
+offset_right = 136.0
+offset_bottom = 68.0
+text = "RESTAURANTE"
+
+[node name="SchoolPlaceholder" type="Panel" parent="." unique_id=1130386330]
+visible = false
+layout_mode = 0
+offset_left = 574.0
+offset_top = 106.0
+offset_right = 732.0
+offset_bottom = 211.0
+
+[node name="Label" type="Label" parent="SchoolPlaceholder" unique_id=153641073]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 43.0
+offset_right = 122.0
+offset_bottom = 66.0
+text = "🏫 ESCOLA"
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]

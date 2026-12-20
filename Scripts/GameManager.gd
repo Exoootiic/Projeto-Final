@@ -20,3 +20,13 @@ var restaurant_income = 5
 var restaurant_level = 0
 var restaurant_upgrade_cost = 200
 var restaurant_upgrade_income = 3
+
+# Dados da Escola
+var school_owned = false
+var school_cost = 500
+var school_income = 12
+
+# Melhorias da Escola
+var school_level = 0
+var school_upgrade_cost = 500
+var school_upgrade_income = 5

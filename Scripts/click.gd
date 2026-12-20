@@ -27,6 +27,12 @@ func update_buildings_display() -> void:
 		$RestaurantPlaceholder.visible = true
 	else:
 		$RestaurantPlaceholder.visible = false
+		
+	# Verificar Escola
+	if GameManager.school_owned:
+		$SchoolPlaceholder.visible = true
+	else:
+		$SchoolPlaceholder.visible = false
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Upgrades.tscn")

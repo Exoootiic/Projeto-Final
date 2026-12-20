@@ -42,6 +42,15 @@ offset_right = 720.0
 offset_bottom = 281.0
 text = "Comprar Restaurante (150€)"
 
+[node name="SchoolButton" type="Button" parent="." unique_id=647054361]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 293.0
+offset_right = 678.0
+offset_bottom = 322.0
+text = "Comprar Escola (500€)"
+
 [connection signal="pressed" from="BackButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="FactoryButton" to="." method="_on_building_button_pressed"]
 [connection signal="pressed" from="RestaurantButton" to="." method="_on_restaurant_button_pressed"]
+[connection signal="pressed" from="SchoolButton" to="." method="_on_school_button_pressed"]
