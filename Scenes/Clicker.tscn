@@ -108,7 +108,16 @@ offset_right = 122.0
 offset_bottom = 66.0
 text = "🏫 ESCOLA"
 
+[node name="SettingsButton" type="Button" parent="." unique_id=1992325179]
+layout_mode = 0
+offset_left = 1031.0
+offset_top = 22.0
+offset_right = 1120.0
+offset_bottom = 53.0
+text = "Definições"
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]
 [connection signal="pressed" from="Upgrades" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Shop" to="." method="_on_shop_pressed"]
+[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]

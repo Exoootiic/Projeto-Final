@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b3ytr6v8yvhfc"]
+
+[ext_resource type="Script" uid="uid://cunirnsma5axh" path="res://Scripts/settings.gd" id="1_bvb5x"]
+
+[node name="Settings" type="Control" unique_id=970346664]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bvb5x")
+
+[node name="ExitButton" type="Button" parent="." unique_id=1880696067]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 322.0
+offset_right = 645.0
+offset_bottom = 395.0
+text = "Sair do Jogo"
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
