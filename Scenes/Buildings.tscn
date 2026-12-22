@@ -7,6 +7,10 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = 2.0
+offset_right = -1.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mvbk7")
@@ -30,9 +34,9 @@ text = "Comprar Fábrica (50€)"
 [node name="StatusLabel" type="Label" parent="." unique_id=513645742]
 layout_mode = 0
 offset_left = 460.0
-offset_top = 391.0
+offset_top = 432.0
 offset_right = 721.0
-offset_bottom = 414.0
+offset_bottom = 455.0
 
 [node name="RestaurantButton" type="Button" parent="." unique_id=1128164185]
 layout_mode = 0
@@ -50,7 +54,16 @@ offset_right = 678.0
 offset_bottom = 322.0
 text = "Comprar Escola (500€)"
 
+[node name="ShoppingButton" type="Button" parent="." unique_id=1883300623]
+layout_mode = 0
+offset_left = 494.0
+offset_top = 335.0
+offset_right = 647.0
+offset_bottom = 366.0
+text = "Comprar Shopping (1500€)"
+
 [connection signal="pressed" from="BackButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="FactoryButton" to="." method="_on_building_button_pressed"]
 [connection signal="pressed" from="RestaurantButton" to="." method="_on_restaurant_button_pressed"]
 [connection signal="pressed" from="SchoolButton" to="." method="_on_school_button_pressed"]
+[connection signal="pressed" from="ShoppingButton" to="." method="_on_shopping_button_pressed"]

@@ -8,8 +8,10 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
-offset_right = 12.0
+offset_left = 22.0
+offset_top = 1.0
+offset_right = 22.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fkr84")
@@ -115,6 +117,22 @@ offset_top = 22.0
 offset_right = 1120.0
 offset_bottom = 53.0
 text = "Definições"
+
+[node name="ShoppingPlaceholder" type="Panel" parent="." unique_id=1953335396]
+visible = false
+layout_mode = 0
+offset_left = 744.0
+offset_top = 106.0
+offset_right = 902.0
+offset_bottom = 211.0
+
+[node name="Label" type="Label" parent="ShoppingPlaceholder" unique_id=1722321455]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 44.0
+offset_right = 120.0
+offset_bottom = 67.0
+text = "SHOPPING"
 
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]

@@ -30,3 +30,13 @@ var school_income = 12
 var school_level = 0
 var school_upgrade_cost = 500
 var school_upgrade_income = 5
+
+# Dados do Shopping
+var shopping_owned = false
+var shopping_cost = 1500
+var shopping_income = 30
+
+# Melhorias do Shopping
+var shopping_level = 0
+var shopping_upgrade_cost = 1000
+var shopping_upgrade_income = 10

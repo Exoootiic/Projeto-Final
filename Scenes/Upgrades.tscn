@@ -160,7 +160,54 @@ offset_right = 92.0
 offset_bottom = 124.0
 text = "Upgrade"
 
+[node name="ShoppingUpgradePanel" type="Panel" parent="." unique_id=988606853]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 179.0
+offset_right = 342.0
+offset_bottom = 310.0
+
+[node name="ShoppingName" type="Label" parent="ShoppingUpgradePanel" unique_id=1195318137]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 15.0
+offset_right = 61.0
+offset_bottom = 38.0
+text = "Shopping"
+
+[node name="ShoppingLevel" type="Label" parent="ShoppingUpgradePanel" unique_id=1082998190]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 57.0
+offset_right = 182.0
+offset_bottom = 80.0
+text = "Nível: 0"
+
+[node name="ShoppingIncome" type="Label" parent="ShoppingUpgradePanel" unique_id=1879850036]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 17.0
+offset_right = 152.0
+offset_bottom = 40.0
+text = "+30/s"
+
+[node name="ShoppingStatusLabel" type="Label" parent="ShoppingUpgradePanel" unique_id=813930806]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 96.0
+offset_right = 296.0
+offset_bottom = 119.0
+
+[node name="ShoppingUpgradeButton" type="Button" parent="ShoppingUpgradePanel" unique_id=242523295]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 91.0
+offset_right = 69.0
+offset_bottom = 114.0
+text = "Upgrade"
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="FactoryUpgradePanel/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="RestaurantUpgradePanel/RestaurantUpgradeButton" to="." method="_on_restaurant_upgrade_button_pressed"]
 [connection signal="pressed" from="SchoolUpgradePanel/SchoolUpgradeButton" to="." method="_on_school_upgrade_button_pressed"]
+[connection signal="pressed" from="ShoppingUpgradePanel/ShoppingUpgradeButton" to="." method="_on_shopping_upgrade_button_pressed"]

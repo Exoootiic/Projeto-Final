@@ -62,6 +62,22 @@ func _on_school_button_pressed() -> void:
 	else:
 		$StatusLabel.text = "Não tens dinheiro suficiente!"
 
+func _on_shopping_button_pressed() -> void:
+	if GameManager.shopping_owned:
+		$StatusLabel.text = "Já compraste o Shopping!"
+		return
+
+	if GameManager.money < GameManager.shopping_cost:
+		$StatusLabel.text = "Não tens dinheiro suficiente!"
+		return
+
+	GameManager.money -= GameManager.shopping_cost
+	GameManager.passive_income += GameManager.shopping_income
+	GameManager.shopping_owned = true
+
+	$StatusLabel.text = "Shopping comprado com sucesso!"
+	update_shop()
+
 func update_shop() -> void:
 
 	if GameManager.factory_owned:
@@ -85,6 +101,13 @@ func update_shop() -> void:
 	else:
 		$SchoolButton.text = "Comprar Escola (500€)"
 		$SchoolButton.disabled = false
+	
+	if GameManager.shopping_owned:
+		$ShoppingButton.text = "Shopping - Comprado"
+		$ShoppingButton.disabled = true
+	else:
+		$ShoppingButton.text = "Comprar Shopping (1500€)"
+		$ShoppingButton.disabled = false
 
 func _on_back_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Main.tscn")
