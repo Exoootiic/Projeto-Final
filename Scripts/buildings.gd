@@ -78,6 +78,36 @@ func _on_shopping_button_pressed() -> void:
 	$StatusLabel.text = "Shopping comprado com sucesso!"
 	update_shop()
 
+func _on_hospital_button_pressed() -> void:
+	if GameManager.hospital_owned:
+		$StatusLabel.text = "Já compraste o Hospital!"
+		return
+
+	if GameManager.money < GameManager.hospital_cost:
+		$StatusLabel.text = "Não tens dinheiro suficiente!"
+		return
+
+	GameManager.money -= GameManager.hospital_cost
+	GameManager.passive_income += GameManager.hospital_income
+	GameManager.hospital_owned = true
+	$StatusLabel.text = "Hospital comprado com sucesso!"
+	update_shop()
+
+func _on_stadium_button_pressed() -> void:
+	if GameManager.stadium_owned:
+		$StatusLabel.text = "Já compraste o Estádio!"
+		return
+
+	if GameManager.money < GameManager.stadium_cost:
+		$StatusLabel.text = "Não tens dinheiro suficiente!"
+		return
+
+	GameManager.money -= GameManager.stadium_cost
+	GameManager.passive_income += GameManager.stadium_income
+	GameManager.stadium_owned = true
+	$StatusLabel.text = "Estádio comprado com sucesso!"
+	update_shop()
+
 func update_shop() -> void:
 
 	if GameManager.factory_owned:
@@ -108,6 +138,20 @@ func update_shop() -> void:
 	else:
 		$ShoppingButton.text = "Comprar Shopping (1500€)"
 		$ShoppingButton.disabled = false
+
+	if GameManager.hospital_owned:
+		$HospitalButton.text = "Hospital - Comprado"
+		$HospitalButton.disabled = true
+	else:
+		$HospitalButton.text = "Comprar Hospital (" + str(GameManager.hospital_cost) + "€)"
+		$HospitalButton.disabled = false
+
+	if GameManager.stadium_owned:
+		$StadiumButton.text = "Estádio - Comprado"
+		$StadiumButton.disabled = true
+	else:
+		$StadiumButton.text = "Comprar Estádio (" + str(GameManager.stadium_cost) + "€)"
+		$StadiumButton.disabled = false
 
 func _on_back_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Main.tscn")

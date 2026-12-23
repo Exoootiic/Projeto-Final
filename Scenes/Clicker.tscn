@@ -134,6 +134,44 @@ offset_right = 120.0
 offset_bottom = 67.0
 text = "SHOPPING"
 
+[node name="HospitalPlaceholder" type="Panel" parent="." unique_id=1112551409]
+visible = false
+layout_mode = 0
+offset_left = 910.0
+offset_top = 106.0
+offset_right = 1068.0
+offset_bottom = 211.0
+
+[node name="HospitalLabel" type="Label" parent="HospitalPlaceholder" unique_id=1622846012]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🏥 HOSPITAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StadiumPlaceholder" type="Panel" parent="." unique_id=904480974]
+visible = false
+layout_mode = 0
+offset_left = 910.0
+offset_top = 221.0
+offset_right = 1068.0
+offset_bottom = 326.0
+
+[node name="StadiumLabel" type="Label" parent="StadiumPlaceholder" unique_id=73903360]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🏟️ ESTÁDIO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]
 [connection signal="pressed" from="Upgrades" to="." method="_on_button_pressed"]

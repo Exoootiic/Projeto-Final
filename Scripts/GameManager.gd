@@ -40,3 +40,23 @@ var shopping_income = 30
 var shopping_level = 0
 var shopping_upgrade_cost = 1000
 var shopping_upgrade_income = 10
+
+# Dados do Hospital
+var hospital_owned = false
+var hospital_cost = 5000
+var hospital_income = 75
+
+# Melhorias do Hospital
+var hospital_level = 0
+var hospital_upgrade_cost = 3000
+var hospital_upgrade_income = 25
+
+# Dados do Estádio
+var stadium_owned = false
+var stadium_cost = 15000
+var stadium_income = 200
+
+# Melhorias do Estádio
+var stadium_level = 0
+var stadium_upgrade_cost = 9000
+var stadium_upgrade_income = 75

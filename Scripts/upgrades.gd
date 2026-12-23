@@ -50,6 +50,20 @@ func update_upgrades_display() -> void:
 	else:
 		$ShoppingUpgradePanel.visible = false
 
+	$HospitalUpgradePanel.visible = GameManager.hospital_owned
+	if GameManager.hospital_owned:
+		$HospitalUpgradePanel/HospitalName.text = "Hospital"
+		$HospitalUpgradePanel/HospitalLevel.text = "Nível: " + str(GameManager.hospital_level)
+		$HospitalUpgradePanel/HospitalIncome.text = "Rendimento: +" + str(GameManager.hospital_income) + "€/s"
+		$HospitalUpgradePanel/HospitalUpgradeButton.text = "Melhorar (" + str(GameManager.hospital_upgrade_cost) + "€)"
+
+	$StadiumUpgradePanel.visible = GameManager.stadium_owned
+	if GameManager.stadium_owned:
+		$StadiumUpgradePanel/StadiumName.text = "Estádio"
+		$StadiumUpgradePanel/StadiumLevel.text = "Nível: " + str(GameManager.stadium_level)
+		$StadiumUpgradePanel/StadiumIncome.text = "Rendimento: +" + str(GameManager.stadium_income) + "€/s"
+		$StadiumUpgradePanel/StadiumUpgradeButton.text = "Melhorar (" + str(GameManager.stadium_upgrade_cost) + "€)"
+
 func _on_upgrade_button_pressed() -> void:
 	# Verificar se o jogador tem dinheiro suficiente
 	if GameManager.money >= GameManager.factory_upgrade_cost:
@@ -125,6 +139,38 @@ func _on_shopping_upgrade_button_pressed() -> void:
 
 	else:
 		$ShoppingUpgradePanel/ShoppingStatusLabel.text = "Dinheiro insuficiente!"
+
+func _on_hospital_upgrade_button_pressed() -> void:
+	if not GameManager.hospital_owned:
+		return
+
+	if GameManager.money < GameManager.hospital_upgrade_cost:
+		$HospitalUpgradePanel/HospitalStatusLabel.text = "Dinheiro insuficiente!"
+		return
+
+	GameManager.money -= GameManager.hospital_upgrade_cost
+	GameManager.hospital_level += 1
+	GameManager.passive_income += GameManager.hospital_upgrade_income
+	GameManager.hospital_income += GameManager.hospital_upgrade_income
+	GameManager.hospital_upgrade_cost *= 2
+	$HospitalUpgradePanel/HospitalStatusLabel.text = "Melhoria comprada!"
+	update_upgrades_display()
+
+func _on_stadium_upgrade_button_pressed() -> void:
+	if not GameManager.stadium_owned:
+		return
+
+	if GameManager.money < GameManager.stadium_upgrade_cost:
+		$StadiumUpgradePanel/StadiumStatusLabel.text = "Dinheiro insuficiente!"
+		return
+
+	GameManager.money -= GameManager.stadium_upgrade_cost
+	GameManager.stadium_level += 1
+	GameManager.passive_income += GameManager.stadium_upgrade_income
+	GameManager.stadium_income += GameManager.stadium_upgrade_income
+	GameManager.stadium_upgrade_cost *= 2
+	$StadiumUpgradePanel/StadiumStatusLabel.text = "Melhoria comprada!"
+	update_upgrades_display()
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Clicker.tscn")

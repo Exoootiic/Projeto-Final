@@ -206,8 +206,104 @@ offset_right = 69.0
 offset_bottom = 114.0
 text = "Upgrade"
 
+[node name="HospitalUpgradePanel" type="Panel" parent="." unique_id=56566220]
+visible = false
+layout_mode = 0
+offset_left = 357.0
+offset_top = 179.0
+offset_right = 667.0
+offset_bottom = 310.0
+
+[node name="HospitalName" type="Label" parent="HospitalUpgradePanel" unique_id=95275694]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 13.0
+offset_right = 100.0
+offset_bottom = 36.0
+text = "Hospital"
+
+[node name="HospitalIncome" type="Label" parent="HospitalUpgradePanel" unique_id=1611545081]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 13.0
+offset_right = 295.0
+offset_bottom = 36.0
+text = "Rendimento: +75€/s"
+
+[node name="HospitalLevel" type="Label" parent="HospitalUpgradePanel" unique_id=111338921]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 55.0
+offset_right = 115.0
+offset_bottom = 78.0
+text = "Nível: 0"
+
+[node name="HospitalUpgradeButton" type="Button" parent="HospitalUpgradePanel" unique_id=340074308]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 91.0
+offset_right = 150.0
+offset_bottom = 122.0
+text = "Melhorar (3000€)"
+
+[node name="HospitalStatusLabel" type="Label" parent="HospitalUpgradePanel" unique_id=1877940964]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 55.0
+offset_right = 300.0
+offset_bottom = 78.0
+
+[node name="StadiumUpgradePanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 678.0
+offset_top = 179.0
+offset_right = 988.0
+offset_bottom = 310.0
+
+[node name="StadiumName" type="Label" parent="StadiumUpgradePanel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 13.0
+offset_right = 100.0
+offset_bottom = 36.0
+text = "Estádio"
+
+[node name="StadiumIncome" type="Label" parent="StadiumUpgradePanel"]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 13.0
+offset_right = 295.0
+offset_bottom = 36.0
+text = "Rendimento: +200€/s"
+
+[node name="StadiumLevel" type="Label" parent="StadiumUpgradePanel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 55.0
+offset_right = 115.0
+offset_bottom = 78.0
+text = "Nível: 0"
+
+[node name="StadiumUpgradeButton" type="Button" parent="StadiumUpgradePanel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 91.0
+offset_right = 150.0
+offset_bottom = 122.0
+text = "Melhorar (9000€)"
+
+[node name="StadiumStatusLabel" type="Label" parent="StadiumUpgradePanel"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 55.0
+offset_right = 300.0
+offset_bottom = 78.0
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="FactoryUpgradePanel/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="RestaurantUpgradePanel/RestaurantUpgradeButton" to="." method="_on_restaurant_upgrade_button_pressed"]
 [connection signal="pressed" from="SchoolUpgradePanel/SchoolUpgradeButton" to="." method="_on_school_upgrade_button_pressed"]
 [connection signal="pressed" from="ShoppingUpgradePanel/ShoppingUpgradeButton" to="." method="_on_shopping_upgrade_button_pressed"]
+[connection signal="pressed" from="HospitalUpgradePanel/HospitalUpgradeButton" to="." method="_on_hospital_upgrade_button_pressed"]
+[connection signal="pressed" from="StadiumUpgradePanel/StadiumUpgradeButton" to="." method="_on_stadium_upgrade_button_pressed"]
