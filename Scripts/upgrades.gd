@@ -5,6 +5,9 @@ func _ready() -> void:
 
 
 func update_upgrades_display() -> void:
+	$ClickUpgradePanel/ClickValue.text = str(GameManager.click_value) + " €/clique"
+	$ClickUpgradePanel/ClickLevel.text = "Nível: " + str(GameManager.click_level)
+	$ClickUpgradePanel/ClickUpgradeButton.text = "Melhorar (" + str(GameManager.click_upgrade_cost) + "€)"
 
 	# Verificar se a fábrica foi comprada
 	if GameManager.factory_owned:
@@ -63,6 +66,18 @@ func update_upgrades_display() -> void:
 		$StadiumUpgradePanel/StadiumLevel.text = "Nível: " + str(GameManager.stadium_level)
 		$StadiumUpgradePanel/StadiumIncome.text = "Rendimento: +" + str(GameManager.stadium_income) + "€/s"
 		$StadiumUpgradePanel/StadiumUpgradeButton.text = "Melhorar (" + str(GameManager.stadium_upgrade_cost) + "€)"
+
+func _on_click_upgrade_button_pressed() -> void:
+	if GameManager.money < GameManager.click_upgrade_cost:
+		$ClickUpgradePanel/ClickStatusLabel.text = "Dinheiro insuficiente!"
+		return
+
+	GameManager.money -= GameManager.click_upgrade_cost
+	GameManager.click_level += 1
+	GameManager.click_value += GameManager.click_upgrade_amount
+	GameManager.click_upgrade_cost *= 2
+	$ClickUpgradePanel/ClickStatusLabel.text = "Melhoria comprada!"
+	update_upgrades_display()
 
 func _on_upgrade_button_pressed() -> void:
 	# Verificar se o jogador tem dinheiro suficiente

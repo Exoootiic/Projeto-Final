@@ -19,6 +19,52 @@ offset_right = 606.0
 offset_bottom = 418.0
 text = "VOLTAR"
 
+[node name="ClickUpgradePanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 910.0
+offset_top = 28.0
+offset_right = 1126.0
+offset_bottom = 160.0
+
+[node name="ClickName" type="Label" parent="ClickUpgradePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 204.0
+offset_bottom = 31.0
+text = "Melhoria do clique"
+
+[node name="ClickValue" type="Label" parent="ClickUpgradePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 34.0
+offset_right = 122.0
+offset_bottom = 57.0
+text = "1 €/clique"
+
+[node name="ClickLevel" type="Label" parent="ClickUpgradePanel"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 34.0
+offset_right = 204.0
+offset_bottom = 57.0
+text = "Nível: 0"
+
+[node name="ClickUpgradeButton" type="Button" parent="ClickUpgradePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 64.0
+offset_right = 180.0
+offset_bottom = 95.0
+text = "Melhorar (25€)"
+
+[node name="ClickStatusLabel" type="Label" parent="ClickUpgradePanel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 101.0
+offset_right = 204.0
+offset_bottom = 124.0
+
 [node name="FactoryUpgradePanel" type="Panel" parent="." unique_id=1043380981]
 visible = false
 layout_mode = 0
@@ -301,6 +347,7 @@ offset_right = 300.0
 offset_bottom = 78.0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="ClickUpgradePanel/ClickUpgradeButton" to="." method="_on_click_upgrade_button_pressed"]
 [connection signal="pressed" from="FactoryUpgradePanel/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
 [connection signal="pressed" from="RestaurantUpgradePanel/RestaurantUpgradeButton" to="." method="_on_restaurant_upgrade_button_pressed"]
 [connection signal="pressed" from="SchoolUpgradePanel/SchoolUpgradeButton" to="." method="_on_school_upgrade_button_pressed"]

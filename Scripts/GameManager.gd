@@ -3,6 +3,12 @@ extends Node
 var money = 0
 var passive_income = 0
 
+# Melhorias do clique
+var click_value = 1
+var click_level = 0
+var click_upgrade_cost = 25
+var click_upgrade_amount = 1
+
 var factory_owned = false
 var factory_cost = 50
 var factory_income = 2

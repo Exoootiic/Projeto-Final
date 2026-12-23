@@ -5,7 +5,7 @@ func _ready() -> void:
 	update_buildings_display()
 
 func _on_texture_button_pressed() -> void:
-	GameManager.money += 1
+	GameManager.money += GameManager.click_value
 	update_money_display()
 
 func _on_passive_income_timer_timeout() -> void:
