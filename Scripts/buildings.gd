@@ -108,6 +108,21 @@ func _on_stadium_button_pressed() -> void:
 	$StatusLabel.text = "Estádio comprado com sucesso!"
 	update_shop()
 
+func _on_cinema_button_pressed() -> void:
+	if GameManager.cinema_owned:
+		$StatusLabel.text = "Já compraste o Cinema!"
+		return
+
+	if GameManager.money < GameManager.cinema_cost:
+		$StatusLabel.text = "Não tens dinheiro suficiente!"
+		return
+
+	GameManager.money -= GameManager.cinema_cost
+	GameManager.passive_income += GameManager.cinema_income
+	GameManager.cinema_owned = true
+	$StatusLabel.text = "Cinema comprado com sucesso!"
+	update_shop()
+
 func update_shop() -> void:
 
 	if GameManager.factory_owned:
@@ -152,6 +167,13 @@ func update_shop() -> void:
 	else:
 		$StadiumButton.text = "Comprar Estádio (" + str(GameManager.stadium_cost) + "€)"
 		$StadiumButton.disabled = false
+
+	if GameManager.cinema_owned:
+		$CinemaButton.text = "Cinema - Comprado"
+		$CinemaButton.disabled = true
+	else:
+		$CinemaButton.text = "Comprar Cinema (" + str(GameManager.cinema_cost) + "€)"
+		$CinemaButton.disabled = false
 
 func _on_back_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Main.tscn")

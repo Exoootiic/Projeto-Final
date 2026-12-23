@@ -66,3 +66,13 @@ var stadium_income = 200
 var stadium_level = 0
 var stadium_upgrade_cost = 9000
 var stadium_upgrade_income = 75
+
+# Dados do Cinema
+var cinema_owned = false
+var cinema_cost = 45000
+var cinema_income = 600
+
+# Melhorias do Cinema
+var cinema_level = 0
+var cinema_upgrade_cost = 27000
+var cinema_upgrade_income = 225

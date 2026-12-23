@@ -346,6 +346,53 @@ offset_top = 55.0
 offset_right = 300.0
 offset_bottom = 78.0
 
+[node name="CinemaUpgradePanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 29.0
+offset_top = 329.0
+offset_right = 342.0
+offset_bottom = 460.0
+
+[node name="CinemaName" type="Label" parent="CinemaUpgradePanel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 13.0
+offset_right = 100.0
+offset_bottom = 36.0
+text = "Cinema"
+
+[node name="CinemaIncome" type="Label" parent="CinemaUpgradePanel"]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 13.0
+offset_right = 295.0
+offset_bottom = 36.0
+text = "Rendimento: +600€/s"
+
+[node name="CinemaLevel" type="Label" parent="CinemaUpgradePanel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 55.0
+offset_right = 115.0
+offset_bottom = 78.0
+text = "Nível: 0"
+
+[node name="CinemaUpgradeButton" type="Button" parent="CinemaUpgradePanel"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 91.0
+offset_right = 160.0
+offset_bottom = 122.0
+text = "Melhorar (27000€)"
+
+[node name="CinemaStatusLabel" type="Label" parent="CinemaUpgradePanel"]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 55.0
+offset_right = 305.0
+offset_bottom = 78.0
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="ClickUpgradePanel/ClickUpgradeButton" to="." method="_on_click_upgrade_button_pressed"]
 [connection signal="pressed" from="FactoryUpgradePanel/UpgradeButton" to="." method="_on_upgrade_button_pressed"]
@@ -354,3 +401,4 @@ offset_bottom = 78.0
 [connection signal="pressed" from="ShoppingUpgradePanel/ShoppingUpgradeButton" to="." method="_on_shopping_upgrade_button_pressed"]
 [connection signal="pressed" from="HospitalUpgradePanel/HospitalUpgradeButton" to="." method="_on_hospital_upgrade_button_pressed"]
 [connection signal="pressed" from="StadiumUpgradePanel/StadiumUpgradeButton" to="." method="_on_stadium_upgrade_button_pressed"]
+[connection signal="pressed" from="CinemaUpgradePanel/CinemaUpgradeButton" to="." method="_on_cinema_upgrade_button_pressed"]

@@ -67,6 +67,13 @@ func update_upgrades_display() -> void:
 		$StadiumUpgradePanel/StadiumIncome.text = "Rendimento: +" + str(GameManager.stadium_income) + "€/s"
 		$StadiumUpgradePanel/StadiumUpgradeButton.text = "Melhorar (" + str(GameManager.stadium_upgrade_cost) + "€)"
 
+	$CinemaUpgradePanel.visible = GameManager.cinema_owned
+	if GameManager.cinema_owned:
+		$CinemaUpgradePanel/CinemaName.text = "Cinema"
+		$CinemaUpgradePanel/CinemaLevel.text = "Nível: " + str(GameManager.cinema_level)
+		$CinemaUpgradePanel/CinemaIncome.text = "Rendimento: +" + str(GameManager.cinema_income) + "€/s"
+		$CinemaUpgradePanel/CinemaUpgradeButton.text = "Melhorar (" + str(GameManager.cinema_upgrade_cost) + "€)"
+
 func _on_click_upgrade_button_pressed() -> void:
 	if GameManager.money < GameManager.click_upgrade_cost:
 		$ClickUpgradePanel/ClickStatusLabel.text = "Dinheiro insuficiente!"
@@ -185,6 +192,22 @@ func _on_stadium_upgrade_button_pressed() -> void:
 	GameManager.stadium_income += GameManager.stadium_upgrade_income
 	GameManager.stadium_upgrade_cost *= 2
 	$StadiumUpgradePanel/StadiumStatusLabel.text = "Melhoria comprada!"
+	update_upgrades_display()
+
+func _on_cinema_upgrade_button_pressed() -> void:
+	if not GameManager.cinema_owned:
+		return
+
+	if GameManager.money < GameManager.cinema_upgrade_cost:
+		$CinemaUpgradePanel/CinemaStatusLabel.text = "Dinheiro insuficiente!"
+		return
+
+	GameManager.money -= GameManager.cinema_upgrade_cost
+	GameManager.cinema_level += 1
+	GameManager.passive_income += GameManager.cinema_upgrade_income
+	GameManager.cinema_income += GameManager.cinema_upgrade_income
+	GameManager.cinema_upgrade_cost *= 2
+	$CinemaUpgradePanel/CinemaStatusLabel.text = "Melhoria comprada!"
 	update_upgrades_display()
 
 func _on_button_pressed() -> void:

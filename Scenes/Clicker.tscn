@@ -172,6 +172,25 @@ text = "🏟️ ESTÁDIO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CinemaPlaceholder" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 910.0
+offset_top = 336.0
+offset_right = 1068.0
+offset_bottom = 441.0
+
+[node name="CinemaLabel" type="Label" parent="CinemaPlaceholder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "🎬 CINEMA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="PassiveIncomeTimer" to="." method="_on_passive_income_timer_timeout"]
 [connection signal="pressed" from="Upgrades" to="." method="_on_button_pressed"]

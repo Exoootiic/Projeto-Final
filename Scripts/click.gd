@@ -42,6 +42,7 @@ func update_buildings_display() -> void:
 
 	$HospitalPlaceholder.visible = GameManager.hospital_owned
 	$StadiumPlaceholder.visible = GameManager.stadium_owned
+	$CinemaPlaceholder.visible = GameManager.cinema_owned
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Upgrades.tscn")
