@@ -9,7 +9,7 @@ func _on_texture_button_pressed() -> void:
 	update_money_display()
 
 func _on_passive_income_timer_timeout() -> void:
-	GameManager.money += GameManager.passive_income
+	GameManager.collect_passive_income()
 	update_money_display()
 
 func update_money_display() -> void:
@@ -53,3 +53,6 @@ func _on_shop_pressed() -> void:
 
 func _on_settings_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://Settings.tscn")
+
+func _on_rebirth_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Rebirth.tscn")

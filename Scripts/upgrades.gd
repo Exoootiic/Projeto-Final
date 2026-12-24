@@ -14,7 +14,7 @@ func update_upgrades_display() -> void:
 		$FactoryUpgradePanel.visible = true
 		$FactoryUpgradePanel/FactoryName.text = "Fábrica"
 		$FactoryUpgradePanel/FactoryLevel.text = "Nível: " + str(GameManager.factory_level)
-		$FactoryUpgradePanel/FactoryIncome.text = "Rendimento: +" + str(GameManager.factory_income) + "€/s"
+		$FactoryUpgradePanel/FactoryIncome.text = "Rendimento: +" + GameManager.format_passive_income(GameManager.factory_income) + "€/s"
 		$FactoryUpgradePanel/UpgradeButton.text = "Melhorar (" + str(GameManager.factory_upgrade_cost) + "€)"
 
 	else:
@@ -25,7 +25,7 @@ func update_upgrades_display() -> void:
 		$RestaurantUpgradePanel.visible = true
 		$RestaurantUpgradePanel/RestaurantName.text = "Restaurante"
 		$RestaurantUpgradePanel/RestaurantLevel.text = "Nível: " + str(GameManager.restaurant_level)
-		$RestaurantUpgradePanel/RestaurantIncome.text = "Rendimento: +" + str(GameManager.restaurant_income) + "€/s"
+		$RestaurantUpgradePanel/RestaurantIncome.text = "Rendimento: +" + GameManager.format_passive_income(GameManager.restaurant_income) + "€/s"
 		$RestaurantUpgradePanel/RestaurantUpgradeButton.text = "Melhorar (" + str(GameManager.restaurant_upgrade_cost) + "€)"
 
 	else:
@@ -36,7 +36,7 @@ func update_upgrades_display() -> void:
 		$SchoolUpgradePanel.visible = true
 		$SchoolUpgradePanel/SchoolName.text = "Escola"
 		$SchoolUpgradePanel/SchoolLevel.text = "Nível: " + str(GameManager.school_level)
-		$SchoolUpgradePanel/SchoolIncome.text = "Rendimento: +" + str(GameManager.school_income) + "€/s"
+		$SchoolUpgradePanel/SchoolIncome.text = "Rendimento: +" + GameManager.format_passive_income(GameManager.school_income) + "€/s"
 		$SchoolUpgradePanel/SchoolUpgradeButton.text = "Melhorar (" + str(GameManager.school_upgrade_cost) + "€)"
 
 	else:
@@ -47,7 +47,7 @@ func update_upgrades_display() -> void:
 		$ShoppingUpgradePanel.visible = true
 		$ShoppingUpgradePanel/ShoppingName.text = "Shopping"
 		$ShoppingUpgradePanel/ShoppingLevel.text = "Nível: " + str(GameManager.shopping_level)
-		$ShoppingUpgradePanel/ShoppingIncome.text = "Rendimento: +" + str(GameManager.shopping_income) + "€/s"
+		$ShoppingUpgradePanel/ShoppingIncome.text = "Rendimento: +" + GameManager.format_passive_income(GameManager.shopping_income) + "€/s"
 		$ShoppingUpgradePanel/ShoppingUpgradeButton.text = "Melhorar (" + str(GameManager.shopping_upgrade_cost) + "€)"
 
 	else:
@@ -57,21 +57,21 @@ func update_upgrades_display() -> void:
 	if GameManager.hospital_owned:
 		$HospitalUpgradePanel/HospitalName.text = "Hospital"
 		$HospitalUpgradePanel/HospitalLevel.text = "Nível: " + str(GameManager.hospital_level)
-		$HospitalUpgradePanel/HospitalIncome.text = "Rendimento: +" + str(GameManager.hospital_income) + "€/s"
+		$HospitalUpgradePanel/HospitalIncome.text = "Rendimento: +" + GameManager.format_passive_income(GameManager.hospital_income) + "€/s"
 		$HospitalUpgradePanel/HospitalUpgradeButton.text = "Melhorar (" + str(GameManager.hospital_upgrade_cost) + "€)"
 
 	$StadiumUpgradePanel.visible = GameManager.stadium_owned
 	if GameManager.stadium_owned:
 		$StadiumUpgradePanel/StadiumName.text = "Estádio"
 		$StadiumUpgradePanel/StadiumLevel.text = "Nível: " + str(GameManager.stadium_level)
-		$StadiumUpgradePanel/StadiumIncome.text = "Rendimento: +" + str(GameManager.stadium_income) + "€/s"
+		$StadiumUpgradePanel/StadiumIncome.text = "Rendimento: +" + GameManager.format_passive_income(GameManager.stadium_income) + "€/s"
 		$StadiumUpgradePanel/StadiumUpgradeButton.text = "Melhorar (" + str(GameManager.stadium_upgrade_cost) + "€)"
 
 	$CinemaUpgradePanel.visible = GameManager.cinema_owned
 	if GameManager.cinema_owned:
 		$CinemaUpgradePanel/CinemaName.text = "Cinema"
 		$CinemaUpgradePanel/CinemaLevel.text = "Nível: " + str(GameManager.cinema_level)
-		$CinemaUpgradePanel/CinemaIncome.text = "Rendimento: +" + str(GameManager.cinema_income) + "€/s"
+		$CinemaUpgradePanel/CinemaIncome.text = "Rendimento: +" + GameManager.format_passive_income(GameManager.cinema_income) + "€/s"
 		$CinemaUpgradePanel/CinemaUpgradeButton.text = "Melhorar (" + str(GameManager.cinema_upgrade_cost) + "€)"
 
 func _on_click_upgrade_button_pressed() -> void:
